@@ -25,8 +25,8 @@ export function ChatWidget() {
 
   useEffect(() => {
     if (isAuthenticated && isOpen && !connected) {
-      const hostname = window.location.hostname;
-      const socket = new SockJS(`https://${hostname}:8443/ws-chat`);
+      const wsUrl = import.meta.env.VITE_API_URL || `https://${window.location.hostname}:8443`;
+      const socket = new SockJS(`${wsUrl}/ws-chat`);
       const client = new Client({
         webSocketFactory: () => socket,
         onConnect: () => {
@@ -53,7 +53,7 @@ export function ChatWidget() {
       stompClient.current = client;
 
       // Fetch history
-      fetch(`https://${hostname}:8443/api/chat/history`)
+      fetch(`${wsUrl}/api/chat/history`)
         .then(res => res.json())
         .then(data => setMessages(data))
         .catch(err => console.error("History error:", err));

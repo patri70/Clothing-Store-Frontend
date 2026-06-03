@@ -1,4 +1,4 @@
-const API_BASE = `https://${window.location.hostname}:8443`;
+const API_BASE = import.meta.env.VITE_API_URL || `https://${window.location.hostname}:8443`;
 
 export const apiFetch = async (endpoint: string, options: RequestInit = {}) => {
   const token = localStorage.getItem('vanes_token');
